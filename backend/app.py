@@ -4,17 +4,23 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
+from flask_migrate import Migrate
 from models import db, User
 from dotenv import load_dotenv
 
 load_dotenv()
 
 app = Flask(__name__)
-# Configuración básica. Usamos SQLite por defecto para evitar problemas de dependencias con Postgres en Python 3.14
-app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'sqlite:///floralroom.db')
+# Configuración obligatoria de PostgreSQL. Debe estar definida en el archivo .env
+database_url = os.getenv('DATABASE_URL')
+if not database_url:
+    raise ValueError("No se encontró la variable de entorno DATABASE_URL. Verifica tu archivo .env")
+
+app.config['SQLALCHEMY_DATABASE_URI'] = database_url
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db.init_app(app)
+migrate = Migrate(app, db)
 CORS(app)
 
 # Flask-Limiter: 5 intentos cada 15 minutos
@@ -93,6 +99,6 @@ def admin_login():
     return jsonify({"error": "Contraseña incorrecta"}), 401
 
 if __name__ == '__main__':
-    with app.app_context():
-        db.create_all()
+    # Nota: Las tablas ahora se gestionan mediante Flask-Migrate
+    # flask db init, flask db migrate, flask db upgrade
     app.run(debug=True, port=5000)

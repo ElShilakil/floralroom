@@ -4,13 +4,8 @@ import os
 
 def seed():
     with app.app_context():
-        # Usar rutas absolutas o relativas al archivo actual para asegurar que se borra
-        db_path = os.path.join(os.path.dirname(__file__), 'floralroom.db')
-        if os.path.exists(db_path):
-            os.remove(db_path)
-            print(f"Base de datos eliminada: {db_path}")
-        
-        # Eliminar todas las tablas por si la base de datos no se borró
+        # Para Postgres, basta con eliminar y recrear las tablas
+        print("Reiniciando base de datos...")
         db.drop_all()
         db.create_all()
         
