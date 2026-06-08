@@ -1,0 +1,47 @@
+:root {
+  --color-bg-main: #E6DBD3;
+  --color-text-main: #4A312A;
+  --color-accent: #C4A495;
+  --color-bg-sec: #F7F4F0;
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg-main);
+  color: var(--color-text-main);
+  font-family: var(--font-family);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+button {
+  background-color: var(--color-accent);
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+button:active {
+  opacity: 0.8;
+}
+
+input {
+  background-color: var(--color-bg-sec);
+  border: 1px solid var(--color-accent);
+  padding: 12px;
+  border-radius: 8px;
+  color: var(--color-text-main);
+  font-size: 1rem;
+}
